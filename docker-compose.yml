@@ -1,0 +1,117 @@
+# DroidFlow AI Docker Compose Configuration
+# Agentic AI Platform for Android Automation
+# 
+# Usage:
+#   docker-compose up -d          # Start all services
+#   docker-compose logs -f        # View logs
+#   docker-compose down           # Stop all services
+#
+# For development:
+#   docker-compose -f docker-compose.yml -f docker/docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  # ===================
+  # DroidFlow AI Server
+  # ===================
+  droidflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: droidflow-ai
+    ports:
+      - "8080:8080"
+    environment:
+      - DROIDFLOW_HOST=0.0.0.0
+      - DROIDFLOW_PORT=8080
+      - DROIDFLOW_DEBUG=false
+      - ADB_HOST=host.docker.internal
+      - DATABASE_URL=sqlite+aiosqlite:///./data/droidflow.db
+      - REDIS_URL=redis://redis:6379/0
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./screenshots:/app/screenshots
+      - ./config.yaml:/app/config.yaml:ro
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - droidflow-network
+    # For USB device access (physical Android devices)
+    # Uncomment the following lines:
+    # privileged: true
+    # devices:
+    #   - /dev/bus/usb:/dev/bus/usb
+
+  # ===================
+  # Redis (Task Queue & Caching)
+  # ===================
+  redis:
+    image: redis:7-alpine
+    container_name: droidflow-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+    networks:
+      - droidflow-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ===================
+  # Android Emulator (Optional)
+  # ===================
+  # Uncomment to run Android emulator in Docker
+  # Note: Requires KVM support
+  #
+  # android-emulator:
+  #   image: budtmo/docker-android:emulator_13.0
+  #   container_name: droidflow-android
+  #   privileged: true
+  #   ports:
+  #     - "5554:5554"
+  #     - "5555:5555"
+  #     - "6080:6080"  # noVNC web interface
+  #   environment:
+  #     - EMULATOR_DEVICE=Samsung Galaxy S10
+  #     - WEB_VNC=true
+  #   devices:
+  #     - /dev/kvm
+  #   networks:
+  #     - droidflow-network
+
+  # ===================
+  # n8n Workflow Engine (Optional)
+  # ===================
+  # Uncomment to include n8n in the stack
+  #
+  # n8n:
+  #   image: n8nio/n8n:latest
+  #   container_name: droidflow-n8n
+  #   ports:
+  #     - "5678:5678"
+  #   environment:
+  #     - N8N_BASIC_AUTH_ACTIVE=true
+  #     - N8N_BASIC_AUTH_USER=admin
+  #     - N8N_BASIC_AUTH_PASSWORD=admin
+  #     - WEBHOOK_URL=http://localhost:5678/
+  #   volumes:
+  #     - n8n-data:/home/node/.n8n
+  #   networks:
+  #     - droidflow-network
+
+volumes:
+  redis-data:
+  # n8n-data:
+
+networks:
+  droidflow-network:
+    driver: bridge

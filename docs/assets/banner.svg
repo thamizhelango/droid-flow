@@ -1,0 +1,105 @@
+<svg width="800" height="200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1a1a3e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#7b2cbf;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff6b6b;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d9ff;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#7b2cbf;stop-opacity:0.1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="200" fill="url(#bg)" rx="10"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="700" cy="100" r="120" fill="url(#glow)" opacity="0.3"/>
+  <circle cx="100" cy="150" r="80" fill="url(#glow)" opacity="0.2"/>
+  
+  <!-- Neural network decoration -->
+  <g opacity="0.15" stroke="#00d9ff" stroke-width="1" fill="none">
+    <circle cx="650" cy="50" r="8"/>
+    <circle cx="700" cy="80" r="8"/>
+    <circle cx="680" cy="130" r="8"/>
+    <circle cx="730" cy="110" r="8"/>
+    <circle cx="750" cy="60" r="8"/>
+    <line x1="650" y1="50" x2="700" y2="80"/>
+    <line x1="700" y1="80" x2="680" y2="130"/>
+    <line x1="700" y1="80" x2="730" y2="110"/>
+    <line x1="730" y1="110" x2="750" y2="60"/>
+    <line x1="650" y1="50" x2="750" y2="60"/>
+  </g>
+  
+  <!-- Android robot icon -->
+  <g transform="translate(60, 55)">
+    <!-- Head -->
+    <path d="M10,45 Q10,25 30,25 Q50,25 50,45 L50,50 L10,50 Z" fill="#3ddc84"/>
+    <!-- Eyes -->
+    <circle cx="22" cy="38" r="4" fill="#0f0f23"/>
+    <circle cx="38" cy="38" r="4" fill="#0f0f23"/>
+    <!-- Antennas -->
+    <line x1="18" y1="25" x2="12" y2="10" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/>
+    <line x1="42" y1="25" x2="48" y2="10" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/>
+    <!-- Body -->
+    <rect x="10" y="52" width="40" height="35" rx="5" fill="#3ddc84"/>
+    <!-- Arms -->
+    <rect x="-5" y="55" width="12" height="28" rx="6" fill="#3ddc84"/>
+    <rect x="53" y="55" width="12" height="28" rx="6" fill="#3ddc84"/>
+    <!-- Legs -->
+    <rect x="15" y="89" width="12" height="20" rx="6" fill="#3ddc84"/>
+    <rect x="33" y="89" width="12" height="20" rx="6" fill="#3ddc84"/>
+  </g>
+  
+  <!-- AI brain glow effect -->
+  <circle cx="90" cy="85" r="25" fill="url(#accent)" opacity="0.15"/>
+  
+  <!-- Title -->
+  <text x="150" y="85" font-family="'Segoe UI', Arial, sans-serif" font-size="52" font-weight="bold" fill="white">DroidFlow</text>
+  <text x="445" y="85" font-family="'Segoe UI', Arial, sans-serif" font-size="52" font-weight="bold" fill="url(#accent)">AI</text>
+  
+  <!-- Subtitle -->
+  <text x="150" y="120" font-family="'Segoe UI', Arial, sans-serif" font-size="16" fill="#8892b0">Agentic AI Platform for Android Automation</text>
+  
+  <!-- Accent line -->
+  <rect x="150" y="135" width="280" height="3" fill="url(#accent)" rx="1"/>
+  
+  <!-- Feature badges -->
+  <g transform="translate(150, 150)">
+    <rect x="0" y="0" width="85" height="26" rx="13" fill="#3ddc84" opacity="0.2"/>
+    <text x="42" y="17" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#3ddc84" text-anchor="middle">GELab-Zero</text>
+    
+    <rect x="95" y="0" width="45" height="26" rx="13" fill="#ff6b6b" opacity="0.2"/>
+    <text x="117" y="17" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#ff6b6b" text-anchor="middle">n8n</text>
+    
+    <rect x="150" y="0" width="70" height="26" rx="13" fill="#7b2cbf" opacity="0.2"/>
+    <text x="185" y="17" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#a855f7" text-anchor="middle">Agentic AI</text>
+    
+    <rect x="230" y="0" width="70" height="26" rx="13" fill="#00d9ff" opacity="0.2"/>
+    <text x="265" y="17" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#00d9ff" text-anchor="middle">LangChain</text>
+  </g>
+  
+  <!-- Code snippet decoration -->
+  <g transform="translate(520, 45)">
+    <rect x="0" y="0" width="230" height="110" rx="8" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+    <!-- Window dots -->
+    <circle cx="15" cy="12" r="4" fill="#ff5f56"/>
+    <circle cx="28" cy="12" r="4" fill="#ffbd2e"/>
+    <circle cx="41" cy="12" r="4" fill="#27ca40"/>
+    <!-- Code -->
+    <text x="15" y="40" font-family="'Fira Code', monospace" font-size="9" fill="#7ee787">await</text>
+    <text x="50" y="40" font-family="'Fira Code', monospace" font-size="9" fill="#c9d1d9">agent.execute(</text>
+    <text x="25" y="55" font-family="'Fira Code', monospace" font-size="9" fill="#ffa657">task</text>
+    <text x="50" y="55" font-family="'Fira Code', monospace" font-size="9" fill="#c9d1d9">=</text>
+    <text x="60" y="55" font-family="'Fira Code', monospace" font-size="9" fill="#a5d6ff">"Open Amazon,</text>
+    <text x="35" y="70" font-family="'Fira Code', monospace" font-size="9" fill="#a5d6ff">search laptops,</text>
+    <text x="35" y="85" font-family="'Fira Code', monospace" font-size="9" fill="#a5d6ff">add to cart"</text>
+    <text x="15" y="100" font-family="'Fira Code', monospace" font-size="9" fill="#c9d1d9">)</text>
+  </g>
+</svg>

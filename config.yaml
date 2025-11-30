@@ -1,0 +1,225 @@
+# DroidFlow AI Configuration
+# Agentic AI Platform for Android Automation
+# 
+# Combines GELab-Zero vision agent, n8n orchestration, and AI agents
+# for intelligent mobile automation workflows.
+
+# ===================
+# Server Configuration
+# ===================
+server:
+  host: 0.0.0.0
+  port: 8080
+  workers: 4
+  debug: false
+  
+  # CORS settings
+  cors:
+    origins:
+      - "http://localhost:3000"
+      - "http://localhost:5678"  # n8n
+    allow_credentials: true
+    allow_methods:
+      - "*"
+    allow_headers:
+      - "*"
+
+# ===================
+# ADB Configuration
+# ===================
+adb:
+  path: /usr/bin/adb
+  host: localhost
+  port: 5037
+  timeout: 30
+  
+  # Default device settings
+  default_device: null  # or "emulator-5554"
+
+# ===================
+# Device Settings
+# ===================
+devices:
+  # Default timeout for device operations (seconds)
+  default_timeout: 60
+  
+  # Screenshot settings
+  screenshot:
+    quality: 90
+    format: png
+    save_path: ./screenshots
+  
+  # Auto-discovery settings
+  auto_discover: true
+  discover_interval: 30  # seconds
+
+# ===================
+# Automation Settings
+# ===================
+automation:
+  # Maximum retries for failed actions
+  max_retries: 3
+  
+  # Delay between automation steps (seconds)
+  step_delay: 0.5
+  
+  # Default task timeout (seconds)
+  default_timeout: 120
+  
+  # Enable screenshots after each step
+  capture_steps: true
+
+# ===================
+# GELab-Zero Vision Agent
+# ===================
+gelab_zero:
+  # Path to the GUI agent model
+  model_path: ./models/gui-agent-4b
+  
+  # Device to run model on (cuda, cpu, mps)
+  device: cuda
+  
+  # Model precision (float32, float16, bfloat16)
+  precision: float16
+  
+  # Maximum tokens for generation
+  max_tokens: 2048
+  
+  # Temperature for sampling
+  temperature: 0.1
+
+# ===================
+# Agentic AI Settings
+# ===================
+agentic:
+  # Default LLM provider for planning
+  default_provider: openai
+  
+  # LangChain settings
+  langchain:
+    verbose: true
+    max_iterations: 10
+  
+  # Task planning
+  planning:
+    enabled: true
+    max_steps: 20
+    retry_on_failure: true
+
+# ===================
+# n8n Integration
+# ===================
+n8n:
+  # Base URL of your n8n instance
+  base_url: http://localhost:5678
+  
+  # Webhook settings
+  webhook:
+    enabled: true
+    timeout: 30
+    retry_count: 3
+
+# ===================
+# Task Queue Settings
+# ===================
+queue:
+  # Backend type (memory, redis, celery)
+  backend: memory
+  
+  # Maximum concurrent tasks
+  max_concurrent: 5
+  
+  # Task retention period (hours)
+  retention_hours: 24
+
+# ===================
+# Database Configuration
+# ===================
+database:
+  # SQLite (default)
+  url: sqlite+aiosqlite:///./droidflow.db
+  
+  # PostgreSQL example:
+  # url: postgresql+asyncpg://user:pass@localhost:5432/droidflow
+  
+  # Connection pool settings
+  pool_size: 5
+  max_overflow: 10
+
+# ===================
+# Redis Configuration
+# ===================
+redis:
+  url: redis://localhost:6379/0
+  
+  # Connection pool
+  max_connections: 10
+  
+  # Key prefix
+  prefix: "droidflow:"
+
+# ===================
+# Webhook Configuration
+# ===================
+webhooks:
+  # Timeout for webhook calls (seconds)
+  timeout: 30
+  
+  # Retry settings
+  retry_count: 3
+  retry_delay: 5  # seconds
+  
+  # Include screenshots in webhook payload
+  include_screenshots: false
+
+# ===================
+# Logging Configuration
+# ===================
+logging:
+  level: INFO
+  
+  # Log format (json, text)
+  format: json
+  
+  # Log file path
+  file: ./logs/droidflow.log
+  
+  # Log rotation
+  max_size: 10MB
+  backup_count: 5
+  
+  # Log to console
+  console: true
+
+# ===================
+# Security Settings
+# ===================
+security:
+  # API key authentication
+  api_key:
+    enabled: false
+    key: null  # Set via environment variable DROIDFLOW_API_KEY
+  
+  # Rate limiting
+  rate_limit:
+    enabled: true
+    requests_per_minute: 60
+  
+  # IP whitelist (empty = all allowed)
+  ip_whitelist: []
+
+# ===================
+# Metrics & Monitoring
+# ===================
+metrics:
+  enabled: true
+  
+  # Prometheus endpoint
+  prometheus:
+    enabled: true
+    path: /metrics
+  
+  # Health check
+  health_check:
+    path: /health
+    include_details: true

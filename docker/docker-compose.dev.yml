@@ -1,0 +1,32 @@
+# Development Docker Compose Override
+#
+# Usage:
+#   docker-compose -f docker-compose.yml -f docker/docker-compose.dev.yml up
+#
+# Features:
+#   - Hot reload enabled
+#   - Debug mode
+#   - Source code mounted
+#   - Verbose logging
+
+version: '3.8'
+
+services:
+  gelab:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      - GELAB_DEBUG=true
+      - LOG_LEVEL=DEBUG
+    volumes:
+      # Mount source code for hot reload
+      - ../src:/app/src:ro
+      - ../config.yaml:/app/config.yaml:ro
+    command: >
+      python -m uvicorn src.api.server:app 
+      --host 0.0.0.0 
+      --port 8080 
+      --reload 
+      --reload-dir /app/src
+
